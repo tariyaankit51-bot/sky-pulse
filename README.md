@@ -76,6 +76,11 @@
       grid-template-columns: 1fr;
       gap: 8px;
     }
+    .scrollable-plans {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
     .item {
       display: flex;
       justify-content: space-between;
@@ -90,13 +95,13 @@
       border-color: #38bdf8;
       background: rgba(56, 189, 248, 0.12);
     }
-    .item-title { font-weight: 700; font-size: 14px; }
-    .item-desc { font-size: 12px; color: #b8c7e4; margin-top: 2px; }
+    .item-title { font-weight: 700; font-size: 13px; }
+    .item-desc { font-size: 11px; color: #b8c7e4; margin-top: 2px; }
 
     button {
       border: none;
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
@@ -134,7 +139,7 @@
     <div class="top-bar">
       <div class="stat"><small>कुल कॉइन्स</small><strong id="coinsEl">462</strong></div>
       <div class="stat"><small>बेस्ट स्कोर</small><strong id="scoreEl">1490</strong></div>
-      <div class="stat"><small>एक्टिव प्लान</small><strong id="planEl">STARTER</strong></div>
+      <div class="stat"><small>एक्टिव प्लान</small><strong id="planEl">PLAN 01</strong></div>
     </div>
 
     <div class="hero">
@@ -163,14 +168,14 @@
       <div class="list-grid" id="planesList"></div>
     </div>
 
-    <!-- Different Plans / Passes -->
+    <!-- 20 Plans -->
     <div class="card">
-      <h2>💎 अलग-अलग प्लान (Plans)</h2>
-      <div class="list-grid" id="plansList"></div>
+      <h2>💎 सभी 20 प्लान (20 Plans)</h2>
+      <div class="list-grid scrollable-plans" id="plansList"></div>
     </div>
 
     <div class="actions">
-      <button class="gold" onclick="addDemoCoins()">+100 टेस्ट कॉइन्स</button>
+      <button class="gold" onclick="addDemoCoins()">+500 टेस्ट कॉइन्स</button>
       <button onclick="toggleGame()">🚀 मिशन शुरू करें</button>
     </div>
 
@@ -178,7 +183,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "galaxy_strike_pro_save_v1";
+    const STORAGE_KEY = "galaxy_strike_pro_save_v2";
 
     const PLANES = [
       { id: "interceptor", name: "INTERCEPTOR X", desc: "सुपर स्पीड और 3-वे स्प्रेड शॉट", cost: 0, speed: 6.5, bullets: 3 },
@@ -188,9 +193,26 @@
     ];
 
     const PLANS = [
-      { id: "starter", name: "STARTER PLAN", desc: "बेसिक मिशन एक्सेस (1x कॉइन्स)", cost: 0, mult: 1 },
-      { id: "squadron", name: "PRO SQUADRON PLAN", desc: "1.5x कॉइन्स बोनस + तेज़ शॉट", cost: 250, mult: 1.5 },
-      { id: "blitz", name: "BLITZ COMMANDER PLAN", desc: "2x कॉइन्स बोनस + एक्स्ट्रा पावर", cost: 500, mult: 2 }
+      { id: "plan_01", name: "PLAN 01: STARTER", desc: "बेसिक मिशन एक्सेस (1.0x कॉइन्स)", cost: 0, mult: 1.0 },
+      { id: "plan_02", name: "PLAN 02: CADET", desc: "शुरुआती बूस्ट (1.1x कॉइन्स)", cost: 100, mult: 1.1 },
+      { id: "plan_03", name: "PLAN 03: SCOUT", desc: "तेज़ रिवॉर्ड मोड (1.2x कॉइन्स)", cost: 180, mult: 1.2 },
+      { id: "plan_04", name: "PLAN 04: PILOT", desc: "पायलट बोनस (1.3x कॉइन्स)", cost: 260, mult: 1.3 },
+      { id: "plan_05", name: "PLAN 05: WINGMAN", desc: "विंगमैन सपोर्ट (1.4x कॉइन्स)", cost: 340, mult: 1.4 },
+      { id: "plan_06", name: "PLAN 06: SQUADRON", desc: "स्क्वाड्रन पैक (1.5x कॉइन्स)", cost: 420, mult: 1.5 },
+      { id: "plan_07", name: "PLAN 07: STRIKER", desc: "स्ट्राइकर बूस्ट (1.6x कॉइन्स)", cost: 500, mult: 1.6 },
+      { id: "plan_08", name: "PLAN 08: VANGUARD", desc: "फ्रंटलाइन बोनस (1.7x कॉइन्स)", cost: 600, mult: 1.7 },
+      { id: "plan_09", name: "PLAN 09: RANGER", desc: "डीप स्पेस रेंजर (1.8x कॉइन्स)", cost: 700, mult: 1.8 },
+      { id: "plan_10", name: "PLAN 10: BLITZ", desc: "तेज़ अटैक बोनस (1.9x कॉइन्स)", cost: 800, mult: 1.9 },
+      { id: "plan_11", name: "PLAN 11: NOVA", desc: "नोवा एनर्जी पैक (2.0x कॉइन्स)", cost: 950, mult: 2.0 },
+      { id: "plan_12", name: "PLAN 12: PULSAR", desc: "पल्सर कॉइन बूस्ट (2.1x कॉइन्स)", cost: 1100, mult: 2.1 },
+      { id: "plan_13", name: "PLAN 13: QUASAR", desc: "क्वासर स्पीड पैक (2.2x कॉइन्स)", cost: 1250, mult: 2.2 },
+      { id: "plan_14", name: "PLAN 14: NEBULA", desc: "नेबुला रिवॉर्ड पैक (2.3x कॉइन्स)", cost: 1400, mult: 2.3 },
+      { id: "plan_15", name: "PLAN 15: ORBITAL", desc: "ऑर्बिटल कमांड (2.4x कॉइन्स)", cost: 1600, mult: 2.4 },
+      { id: "plan_16", name: "PLAN 16: SOLAR", desc: "सोलर पावर पैक (2.5x कॉइन्स)", cost: 1800, mult: 2.5 },
+      { id: "plan_17", name: "PLAN 17: GALACTIC", desc: "गैलेक्टिक बोनस (2.7x कॉइन्स)", cost: 2000, mult: 2.7 },
+      { id: "plan_18", name: "PLAN 18: COSMIC", desc: "कॉस्मिक ओवरड्राइव (2.9x कॉइन्स)", cost: 2300, mult: 2.9 },
+      { id: "plan_19", name: "PLAN 19: SUPREME", desc: "सुप्रीम फ्लीट पैक (3.2x कॉइन्स)", cost: 2600, mult: 3.2 },
+      { id: "plan_20", name: "PLAN 20: OVERLORD", desc: "अल्टीमेट बॉस प्लान (3.5x कॉइन्स)", cost: 3000, mult: 3.5 }
     ];
 
     const defaultState = {
@@ -199,8 +221,8 @@
       giftClaimed: false,
       unlockedPlanes: ["interceptor"],
       activePlane: "interceptor",
-      unlockedPlans: ["starter"],
-      activePlan: "starter"
+      unlockedPlans: ["plan_01"],
+      activePlan: "plan_01"
     };
 
     let state = loadState();
@@ -290,14 +312,14 @@
       state.activePlan = id;
       saveState();
       render();
-      showMsg(`${pl.name} एक्टिव हो गया!`);
+      showMsg(`${pl.name} अनलॉक और एक्टिव हो गया!`);
     }
 
     function addDemoCoins() {
-      state.coins += 100;
+      state.coins += 500;
       saveState();
       render();
-      showMsg("+100 कॉइन्स जोड़े गए!");
+      showMsg("+500 कॉइन्स जोड़े गए!");
     }
 
     function render() {
@@ -307,7 +329,7 @@
       const activePlanObj = PLANS.find(x => x.id === state.activePlan) || PLANS[0];
       const activePlaneObj = PLANES.find(x => x.id === state.activePlane) || PLANES[0];
 
-      document.getElementById("planEl").textContent = activePlanObj.name.split(" ")[0];
+      document.getElementById("planEl").textContent = activePlanObj.name.split(":")[0];
       document.getElementById("activePlaneInfo").textContent =
         `चुना गया विमान: ${activePlaneObj.name} • ${activePlaneObj.desc}`;
 
@@ -358,7 +380,6 @@
       });
     }
 
-    // Simple touch/pointer mini shooter preview
     let running = false;
     let animId = null;
     const canvas = document.getElementById("gameCanvas");
@@ -388,7 +409,6 @@
       if (!running) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Player ship
       ctx.fillStyle = "#38bdf8";
       ctx.beginPath();
       ctx.moveTo(playerX, 245);
@@ -397,7 +417,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Spawn enemies
       if (Math.random() < 0.04) {
         enemies.push({ x: 24 + Math.random() * (canvas.width - 48), y: -15, r: 14 });
       }
